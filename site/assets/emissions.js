@@ -219,7 +219,7 @@ function renderRoute() {
     if (list.length) segs.push({ from: shown[i].id, to: shown[i + 1].id, legs: list, km: d3.sum(list, t => t.km || 0), planned: list.every(t => t.planned) });
   }
   const step = Math.max(minStep, Math.min(130, (avail - 2 * pad) / Math.max(1, shown.length - 1)));
-  const W = Math.max(avail, (shown.length - 1) * step + 2 * pad), H = 392, y0 = 252;
+  const W = Math.max(avail, (shown.length - 1) * step + 2 * pad), H = 406, y0 = 252;
   const fit = (text, px, size = 6.6) => { const n = Math.max(4, Math.floor(px / size)); return text.length > n ? `${text.slice(0, n - 1)}…` : text; };
   const x = d3.scalePoint().domain(shown.map(w => w.id)).range([pad, W - pad]);
   const svg = svgIn(host, W, H, 'Route with the alternatives used for the selected comparison');
@@ -232,7 +232,9 @@ function renderRoute() {
     let label = modes.length === 1 ? [...new Set(sg.legs.map(legLabel))].join(' · ') : modes.map(m => MODE_LABEL[m] || m).join(' · ');
     if (modes.length > 1 && label.length * 6.6 > width) label = `${sg.legs.length} legs`;
     svg.append('text').attr('class', 'lbl').attr('x', mx).attr('y', y0 + 19).attr('text-anchor', 'middle').text(fit(label, width));
-    svg.append('text').attr('class', 'lbl-muted').attr('x', mx).attr('y', y0 + 33).attr('text-anchor', 'middle').text(sg.km ? `${kmFmt(sg.km)} km` : '');
+    // the travelled kg, like the alternatives' on the arcs: the legs' medians summed, as in the tooltip
+    svg.append('text').attr('class', 'lbl').attr('x', mx).attr('y', y0 + 33).attr('text-anchor', 'middle').text(mass(d3.sum(sg.legs, t => tq(t)[1])));
+    svg.append('text').attr('class', 'lbl-muted').attr('x', mx).attr('y', y0 + 47).attr('text-anchor', 'middle').text(sg.km ? `${kmFmt(sg.km)} km` : '');
     const hit = svg.append('line').attr('x1', x(sg.from)).attr('x2', x(sg.to)).attr('y1', y0).attr('y2', y0).attr('stroke', 'transparent').attr('stroke-width', 18).datum(sg);
     bindTip(hit, d => ({ head: `${shortName(wpName(d.from))} → ${shortName(wpName(d.to))}`,
       rows: d.legs.map(t => ({ value: mass(tq(t)[1]), label: `${legLabel(t)}${t.km ? `, ${kmFmt(t.km)} km` : ''}`, color: css('--actual') })) }));
@@ -262,9 +264,9 @@ function renderRoute() {
     svg.append('circle').attr('cx', x(w.id)).attr('cy', y0).attr('r', dest ? 7 : 5.5)
       .attr('fill', dest ? css('--ink') : css('--surface')).attr('stroke', dest ? css('--surface') : css('--ink-2')).attr('stroke-width', 2);
     const lines = wrapWords(shortName(w.name), Math.max(9, Math.floor(step / 7.6)));
-    lines.forEach((ln, i) => svg.append('text').attr('class', 'lbl-strong').attr('x', x(w.id)).attr('y', y0 + 58 + i * 15).attr('text-anchor', 'middle').text(ln));
+    lines.forEach((ln, i) => svg.append('text').attr('class', 'lbl-strong').attr('x', x(w.id)).attr('y', y0 + 72 + i * 15).attr('text-anchor', 'middle').text(ln));
     const cap = spanShort(w.arrive, w.depart);
-    const yy = y0 + 58 + lines.length * 15;
+    const yy = y0 + 72 + lines.length * 15;
     svg.append('text').attr('class', 'lbl-muted').attr('x', x(w.id)).attr('y', yy + 2).attr('text-anchor', 'middle').text(cap);
     // the dot already tells destination from stop; narrow steps keep only "planned"
     const kind = step < 84 ? (w.planned ? 'planned' : '') : w.planned ? `${w.type} · planned` : w.type;
@@ -485,9 +487,11 @@ function renderJourneys() {
     const g = svg.append('g');
     const o = j.option ? OPT.get(j.option) : null;
     const sub = `${j.legs.length} leg${j.legs.length === 1 ? '' : 's'}${o ? ` vs. ${optionSummary(o)}` : ' · no alternative entered'}`;
+    const more = j.extras.length ? ` · +${j.extras.length} other` : '';   // the hollow marks; listed in the tooltip and table
     const ty = narrow ? yT + 16 : yMid - 3;
     g.append('text').attr('class', 'lbl-strong').attr('x', 0).attr('y', ty).text(`${shortName(wpName(j.start))} → ${shortName(wpName(j.end))}${j.planned ? ' (planned)' : ''}`);
-    g.append('text').attr('class', 'lbl-muted').attr('x', 0).attr('y', ty + 16).text(sub.length > 52 ? `${sub.slice(0, 51)}…` : sub);
+    g.append('text').attr('class', 'lbl-muted').attr('x', 0).attr('y', ty + 16)
+      .text((sub.length + more.length > 52 ? `${sub.slice(0, 51 - more.length)}…` : sub) + more);
     const qa = j.q[k].actual, qf = j.q[k].flying, qd = j.q[k].diff;
     if (o) {
       g.append('line').attr('x1', x(Math.max(qa[1], 0.5))).attr('x2', x(Math.max(qf[1], 0.5))).attr('y1', yMid).attr('y2', yMid).attr('stroke', css('--rule')).attr('stroke-width', 1.5);
@@ -510,7 +514,10 @@ function renderJourneys() {
         rows.unshift({ value: mass(d.q[k].flying[1]), label: `${optionSummary(OPT.get(d.option))}, ${range(d.q[k].flying)}`, color: css('--flying') });
         rows.push({ value: mass(d.q[k].diff[1]), label: `difference, ${range(d.q[k].diff)}` });
       }
-      for (const id of d.extras) rows.push({ value: mass(OPT.get(id).q[k][1]), label: `other: ${optionSummary(OPT.get(id))}` });
+      for (const id of d.extras) {
+        const eq = OPT.get(id).q[k];
+        rows.push({ value: mass(eq[1]), label: `other: ${optionSummary(OPT.get(id))}, ${range(eq)}`, color: css('--flying') });
+      }
       return { head: d.title, rows };
     });
   });
@@ -528,8 +535,13 @@ function renderJourneys() {
       { value: mass(q[1]), label: `${range(q)}, counted in both worlds`, color: css('--actual') }] }));
   }
   makeTable($('#jr-table'),
-    [{ label: 'Journey' }, { label: 'Travelled, 90 %', num: true }, { label: 'Main alternative, 90 %', num: true }, { label: 'Avoided (median)', num: true }],
-    js.map(j => [`${j.title}${j.planned ? ' (planned)' : ''}`, range(j.q[k].actual), j.option ? range(j.q[k].flying) : '–', j.option ? mass(j.q[k].diff[1]) : '–'])
+    [{ label: 'Journey' }, { label: 'Travelled, 90 %', num: true }, { label: 'Alternative, 90 %', num: true }, { label: 'Avoided (median)', num: true }],
+    js.flatMap(j => [
+      [`${j.title}${j.planned ? ' (planned)' : ''}${j.option ? `: ${optionSummary(OPT.get(j.option))}` : ''}`, range(j.q[k].actual),
+        j.option ? range(j.q[k].flying) : '–', j.option ? mass(j.q[k].diff[1]) : '–'],
+      // other alternatives for the same journey: shown for comparison, not counted
+      ...j.extras.map(id => [`↳ other: ${optionSummary(OPT.get(id))}`, '', range(OPT.get(id).q[k]), 'not counted']),
+    ])
       .concat(hasLocal ? [['Local travel (no alternative)', range(localQ), '–', '0 kg']] : []));
 }
 
