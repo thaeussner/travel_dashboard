@@ -75,7 +75,7 @@ friends' browsers ◄── GitHub Pages: site/ + site/data/*.json ◄───�
   - "stop": stop-level options swap single hops (an inter-island flight for the ferry); the rest
     of that journey counts the same in both worlds, and journeys without stop-level options keep
     their destination-level option (`travel_dashboard/trip.py`, `_overlay`, shared with "direct").
-  - "direct": options that skip destinations (CDG → FDF from Paris) replace everything between
+  - "direct": options that skip destinations (CDG → SCL → PNT from Paris) replace everything between
     their ends, which may be stops; elsewhere the destination-level journeys, and a cut-off piece
     (Zurich → Paris) has no alternative. It answers "the trip against flying straight there", by
     the owner's request.

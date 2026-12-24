@@ -15,11 +15,59 @@ Lnwho,leg,,,2026-11-24,santa-cruz-de-tenerife-2,barbados,sail,,5580,,,20,10,
 Aby5e,alt,Flight TFN-FDF,1,,TFN,BCN,plane,A320 (Vueling),,180,,,,"TFN-BCN, Vueling ~3 h 30"
 Acdg1,alt,Flight TFN-FDF,1,,BCN,CDG,plane,A320 (Vueling or Air France),,180,,,,"BCN-CDG, Vueling or Air France ~2 h"
 Afdf1,alt,Flight TFN-FDF,1,,CDG,FDF,plane,Boeing 777-300ER (Air France),,472,,,,"CDG-FDF, Air France 2x daily (from CDG since 29 Mar 2026), 472-seat 777 ~8 h 45"
-Adir2,alt,Direct CDG-FDF,1,,CDG,FDF,plane,Boeing 777-300ER (Air France),,472,,,,"CDG-FDF, Air France 2x daily, 472-seat 777 ~8 h 45"
 Aspc1,alt,Fly TFN-SPC,1,,santa-cruz-de-tenerife,la-palma,plane,ATR 72-600 (Binter),,,,,,"TFN-SPC, Binter, several flights a day, ~35 min; replaces coach and Bencomo Express"
-Aspc2,alt,Fly SPC-TFN,,,la-palma,TFN,plane,ATR 72-600 (Binter),,,,,,"SPC-TFN, Binter, several flights a day, ~35 min; bus from TFN to El Medano not counted"
+Aspc2,alt,Fly SPC-TFN,,,la-palma,TFN,plane,ATR 72-600 (Binter),,,,,,"SPC-TFN, Binter, several flights a day, ~35 min; then the TITSA bus to El Medano"
 Asvq1,alt,Fly SVQ-TFN,1,,SVQ,TFN,plane,A320 (Vueling),,180,,,,"SVQ-TFN, Vueling daily (also Iberia; Binter 5x weekly), ~2 h 20; Huelva-Seville by train or bus not counted"
-Azpyn,alt,Fly SPC-TFN,,,TFN,el-medano,bus,,60,,,,,
+Azpyn,alt,Fly SPC-TFN,,,TFN,el-medano,bus,Titsa Bus,60,,,,,TFN → El Medano by TITSA bus via Santa Cruz
 L7ub3,leg,,,2026-12-14,barbados,st-lucia,sail,,225,,,2,1,
-Lbdi6,leg,,,2026-12-24,st-lucia,maritinique,sail,,50,,,2,1,
-Aofqg,alt,st-lucia-martinique,1,,st-lucia,maritinique,fast_ferry,,80,,,,,
+Lbdi6,leg,,,2026-12-17,st-lucia,maritinique,sail,,50,,,2,1,
+Aofqg,alt,st-lucia-martinique,1,,st-lucia,maritinique,fast_ferry,FRS Express des Îles,80,,,,,"Castries → Fort-de-France, FRS Express des Îles catamaran, about daily, ~1 h 30"
+Lq7me,leg,,,2026-10-24,el-medano,santa-cruz-de-tenerife-2,bus,Titsa Bus,62,,,,,Inferred from the 5.10 CHF transport cost that day; correct it if you went another way
+Lw4ka,leg,,,2027-01-17,maritinique,bonaire,sail,,,,,,,Planned; km estimated until logged
+Lr8dn,leg,,,2027-01-26,bonaire,santa-marta,sail,,,,,,,Planned; km estimated until logged
+Lc3hu,leg,,,2027-02-01,santa-marta,cartagena,sail,,,,,,,Planned; km estimated until logged
+Lb6tz,leg,,,2027-02-08,cartagena,mayapo,coach,Expreso Brasilia / Copetran,415,,,,,"Planned: bus to Riohacha (~390 km, 7-9 h), then ~25 km to Mayapo"
+Lg2vx,leg,,,2027-02-23,mayapo,bogota,coach,Expreso Brasilia / Copetran,1060,,,,,"Planned: Riohacha → Valledupar → Bucaramanga → Bogotá, ~18-20 h"
+Lf9sp,leg,,,2027-02-27,bogota,santiago,plane,A320 (Avianca / LATAM / JetSMART),,,,,,"Planned: BOG-SCL nonstop, ~6 h; put the aircraft in once booked"
+Lh5nk,leg,,,2027-03-02,santiago,puerto-natales,car,hitchhiking,3000,,,,,"Planned; date and route open: about 3,000 km by the Carretera Austral or Argentina's Ruta 40. Replace with the actual rides"
+Azrh1,alt,Fly ZRH-CDG,1,,zurich,paris,plane,A220-300 (SWISS) or A320 (Air France),,,,,,"ZRH-CDG, SWISS and Air France, several a day, ~1 h 15"
+Abiq1,alt,Fly ORY-BIQ,1,,ORY,BIQ,plane,Boeing 737-800 (Transavia),,189,,,,"ORY-BIQ, Transavia several a day (Air France from CDG), ~1 h 25; Biarritz-Hendaye (~30 km) not counted"
+Aeas1,alt,Fly EAS-MAD,1,,hendaye,madrid,plane,A319 (Iberia),,141,,,,"EAS-MAD, Iberia ~3 a day, ~1 h 10; San Sebastián airport is in Hondarribia, between Hendaye and Irun, so the bus to Irun falls away"
+Asvq2,alt,Fly MAD-SVQ,1,,madrid,SVQ,plane,A320 (Iberia),,180,,,,"MAD-SVQ, Iberia and Air Europa, a few a day, ~1 h 05; Seville-Huelva by bus (~95 km) not counted"
+Acar1,alt,Car El Medano-Santa Cruz,1,,el-medano,santa-cruz-de-tenerife-2,car,rental car (average petrol),62,,,,,"Rental car or taxi on the TF-1, ~45 min"
+Algw1,alt,Fly TFS-LGW-BGI,1,,TFS,London Gatwick (LGW),plane,A320neo (easyJet),,186,,,,"TFS-LGW, easyJet, Jet2 and British Airways, several a day, ~4 h 15"
+Abgi1,alt,Fly TFS-LGW-BGI,1,,London Gatwick (LGW),barbados,plane,Boeing 777-200ER (British Airways),,,,,,"LGW-BGI, British Airways daily, ~8 h 45"
+Aslu1,alt,Fly BGI-SLU,1,,barbados,st-lucia,plane,ATR 72 (interCaribbean or Caribbean Airlines),,,,,,"BGI-SLU, interCaribbean and Caribbean Airlines, daily, ~45 min"
+Afdf2,alt,Fly SLU-FDF,,,st-lucia,maritinique,plane,ATR 72-600 (Caribbean Airlines),,68,,,,"SLU-FDF, Caribbean Airlines BW276, weekly (Fridays), ~25 min; also sold by Air Caraïbes"
+Abon1,alt,Fly FDF-SXM-BON,1,,maritinique,Pointe-à-Pitre (PTP),plane,ATR 72-600 (Air Caraïbes),,72,,,,"FDF-PTP, Air Caraïbes up to 7 a day, ~40 min"
+Abon2,alt,Fly FDF-SXM-BON,1,,Pointe-à-Pitre (PTP),Sint Maarten (SXM),plane,ATR 72-600 (Air Caraïbes),,72,,,,"PTP-SXM, Air Caraïbes daily from 8 Jan 2027, ~1 h"
+Abon3,alt,Fly FDF-SXM-BON,1,,Sint Maarten (SXM),Curaçao (CUR),plane,ATR 42-500 (Winair),,48,,,,"SXM-CUR-BON, Winair WM803, Thursdays, ~2 h 15 to Curaçao"
+Abon4,alt,Fly FDF-SXM-BON,1,,Curaçao (CUR),bonaire,plane,ATR 42-500 (Winair),,48,,,,"CUR-BON on the same flight, ~35 min"
+Asmr1,alt,Fly BON-CUR-BOG-SMR,1,,bonaire,Curaçao (CUR),plane,ATR 42-500 (Winair),,48,,,,"BON-CUR, Divi Divi Air, Z Air or Winair, about ten a day, ~30 min"
+Asmr2,alt,Fly BON-CUR-BOG-SMR,1,,Curaçao (CUR),Bogotá (BOG),plane,A320 (Avianca),,180,,,,"CUR-BOG, Avianca twice a day (Wingo too), ~2 h"
+Asmr3,alt,Fly BON-CUR-BOG-SMR,1,,Bogotá (BOG),santa-marta,plane,A320 (Avianca / LATAM),,180,,,,"BOG-SMR, Avianca and LATAM, many a day, ~1 h 35"
+Actg1,alt,Bus SMR-CTG,1,,santa-marta,cartagena,coach,Expreso Brasilia / MarSol,230,,,,,"Bus or door-to-door shuttle via Barranquilla, ~4-5 h"
+Arch1,alt,Fly CTG-BOG-RCH,1,,cartagena,Bogotá (BOG),plane,A320 (Avianca / LATAM),,180,,,,"CTG-BOG, Avianca and LATAM, many a day, ~1 h 25"
+Arch2,alt,Fly CTG-BOG-RCH,1,,Bogotá (BOG),mayapo,plane,A320 (Avianca / LATAM),,180,,,,"BOG-RCH, Avianca and LATAM, ~6 a day, ~1 h 40; Riohacha-Mayapo (~25 km) not counted"
+Abog1,alt,Fly RCH-BOG,1,,mayapo,bogota,plane,A320 (Avianca / LATAM),,180,,,,"RCH-BOG, Avianca and LATAM, ~6 a day, ~1 h 40; Mayapo-Riohacha (~25 km) not counted"
+Abus1,alt,Bus BOG-SCL,1,,bogota,Ipiales,coach,Expreso Bolivariano,945,,,,,"Bogotá → Cali → Pasto → Ipiales, ~20-22 h"
+Abus2,alt,Bus BOG-SCL,1,,Ipiales,Quito,coach,,250,,,,,"Taxi across the Rumichaca border to Tulcán, then bus to Quito, ~6 h"
+Abus3,alt,Bus BOG-SCL,1,,Quito,Guayaquil,coach,,420,,,,,~8 h
+Abus4,alt,Bus BOG-SCL,1,,Guayaquil,Lima,coach,Cruz del Sur,1580,,,,,"Across the Huaquillas-Tumbes border, ~26-28 h"
+Abus5,alt,Bus BOG-SCL,1,,Lima,Tacna,coach,Cruz del Sur / Oltursa,1290,,,,,~18-20 h
+Abus6,alt,Bus BOG-SCL,1,,Tacna,Arica,coach,,60,,,,,"Colectivo or bus across the Chacalluta border, ~1-2 h"
+Abus7,alt,Bus BOG-SCL,1,,Arica,santiago,coach,Turbus / Pullman Bus,2060,,,,,"~28-30 h; ~6,600 km in all, about 5-6 days with connections"
+Alim1,alt,Fly BOG-LIM + bus,,,bogota,Lima (LIM),plane,A320 (Avianca / LATAM),,180,,,,"BOG-LIM, Avianca and LATAM, many a day, ~3 h 15"
+Alim2,alt,Fly BOG-LIM + bus,,,Lima (LIM),Tacna,coach,Cruz del Sur / Oltursa,1290,,,,,~18-20 h
+Alim3,alt,Fly BOG-LIM + bus,,,Tacna,Arica,coach,,60,,,,,"Colectivo or bus across the Chacalluta border, ~1-2 h"
+Alim4,alt,Fly BOG-LIM + bus,,,Arica,santiago,coach,Turbus / Pullman Bus,2060,,,,,~28-30 h
+Apnt1,alt,Fly SCL-PNT,1,,santiago,puerto-natales,plane,A320 (LATAM),,180,,,,"SCL-PNT, LATAM daily in season (Sky too), ~3 h 15"
+Arho1,alt,Fly FDF-PTY-SMR + bus,1,,maritinique,Pointe-à-Pitre (PTP),plane,A320 (Air France),,174,,,,"FDF-PTP, Air France up to 13 a week, ~40 min"
+Arho2,alt,Fly FDF-PTY-SMR + bus,1,,Pointe-à-Pitre (PTP),Panama City (PTY),plane,A320 (Air France),,174,,,,"PTP-PTY, Air France Mondays and Fridays, 11 Dec 2026 - 5 Mar 2027, timed for connections from Martinique; codeshare with Copa"
+Arho3,alt,Fly FDF-PTY-SMR + bus,1,,Panama City (PTY),Santa Marta (SMR),plane,Boeing 737-800 (Copa),,160,,,,"PTY-SMR, Copa, ~1 h 30"
+Arho4,alt,Fly FDF-PTY-SMR + bus,1,,Santa Marta (SMR),mayapo,coach,,195,,,,,"Bus Santa Marta → Riohacha (~170 km, ~3 h 30), then ~25 km to Mayapo"
+Apna1,alt,Fly RCH-BOG-SCL-PNT,1,,mayapo,Bogotá (BOG),plane,A320 (Avianca / LATAM),,180,,,,"RCH-BOG, Avianca and LATAM, ~6 a day, ~1 h 40"
+Apna2,alt,Fly RCH-BOG-SCL-PNT,1,,Bogotá (BOG),Santiago (SCL),plane,A320 (Avianca / LATAM / JetSMART),,180,,,,"BOG-SCL nonstop, ~6 h"
+Apna3,alt,Fly RCH-BOG-SCL-PNT,1,,Santiago (SCL),puerto-natales,plane,A320 (LATAM),,180,,,,"SCL-PNT, LATAM daily in season, ~3 h 15"
+Adir3,alt,Direct CDG-SCL-PNT,1,,paris,Santiago (SCL),plane,A350-900 (Air France),,324,,,,"CDG-SCL nonstop, Air France AF406 daily, ~14 h 20"
+Adir4,alt,Direct CDG-SCL-PNT,1,,Santiago (SCL),puerto-natales,plane,A320 (LATAM),,180,,,,"SCL-PNT, LATAM daily in season, ~3 h 15"

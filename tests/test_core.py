@@ -127,6 +127,26 @@ class TestModel(unittest.TestCase):
         self.assertIsNone(PROFILES.match_vehicle("train", "Tren de Tenerife"))
         self.assertEqual(PROFILES.match_vehicle("train", "TER Nouvelle-Aquitaine")["name"], "TER")
         self.assertEqual(PROFILES.match_vehicle("fast_ferry", "Fred. Olsen · Bencomo Express")["name"], "Bencomo Express")
+        self.assertEqual(PROFILES.match_vehicle("fast_ferry", "FRS Express des Îles")["name"], "FRS Express des Îles")
+        self.assertEqual(PROFILES.match_vehicle("fast_ferry", "Corail Express")["name"], "FRS Express des Îles")
+        self.assertEqual(PROFILES.match_vehicle("car", "hitchhiking, Toyota Hilux")["name"], "Hitchhiking")
+        self.assertIsNone(PROFILES.match_vehicle("car", "rental car"))
+
+    def test_passenger_catamaran_has_no_freight(self):
+        t = leg("F", "a", "b", "fast_ferry", 80, vehicle="FRS Express des Îles")
+        p = PROFILES.resolve(t)
+        # 80 km = 43.2 nm × 33 kg/nm × 3.88 kg CO2e/kg, over 420 seats × 40 %; no vehicles to share it
+        expected = 80 / 1.852 * 33 * 3.88 / (420 * 0.40)
+        for alloc in ("passenger", "iso", "mass"):
+            self.assertAlmostEqual(kg(t, p, CENTRAL, alloc=alloc), expected, places=3)
+
+    def test_hitchhiking_is_a_share_of_the_car(self):
+        t = leg("H", "a", "b", "car", 1000, vehicle="hitchhiking")
+        p = PROFILES.resolve(t)
+        self.assertEqual((p.label, p.grade), ("Hitchhiking", "D"))
+        self.assertAlmostEqual(kg(t, p, CENTRAL), 1000 * 0.215 / 2.5)
+        t.occ_obs = 4
+        self.assertAlmostEqual(kg(t, p, CENTRAL, occ="observed"), 1000 * 0.215 / 4)
 
     def test_sail_uses_logged_fuel(self):
         t = leg("L", "a", "b", "sail", 5300, occ_obs=5, fuel_l=150)

@@ -75,10 +75,12 @@ question has no defensible answer.
 | **Every stop** | each stop-level option replaces the legs it spans, e.g. an inter-island flight for the ferry | the rest of that journey counts the same in both worlds; journeys without stop-level options keep their destination-level option |
 | **Direct** | each option that skips destinations replaces everything between its ends | the destination-level journeys elsewhere; a piece a direct option cuts off has no alternative |
 
-- An option is **direct** when a destination lies between its ends, e.g. one flight Paris →
-  Martinique. Its ends may be stops: flying CDG → FDF from Paris means the TGV Zurich → Paris
-  happens in both worlds, so that piece counts the same in both. Overlapping direct options give
-  way to the one marked main, then to the longer one.
+- An option is **direct** when a destination lies between its ends, e.g. Paris → Santiago →
+  Puerto Natales: the nonstop CDG–SCL, then on to the end of the trip. Its ends may be stops:
+  flying from Paris means the TGV Zurich → Paris happens in both worlds, so that piece counts the
+  same in both. Overlapping direct options give way to the one marked main, then to the longer one.
+  Like every journey, it only switches to its alternative once its last leg is done, so Direct
+  claims nothing for the trip so far until Puerto Natales is reached.
 - Otherwise an option is **stop-level** when at least one of its ends is a stop, and
   **destination-level** when both are destinations.
 - Stop-level options outside every destination span are reported and not used.
@@ -194,6 +196,16 @@ lifecycle) times typical energy use. Renfe's own 3.8 is the low end.
 | Coach | FlixBus 2025 ✓ | Iberia 27.2 · France 25.5 | actual passenger-km |
 | Local bus | DESNZ 2025 ✓ | outside London 157 WTW | assumes 11 passengers. Island buses (TITSA) sit somewhere in 60–160 depending on load. |
 | Car | DESNZ 2025 ✓ | g per vehicle-km, WTW, read from the vehicle text (see below) | divided by occupants. The page shows 209 (alone) and 52 (four aboard) as references. |
+| Hitchhiking | DESNZ 2025 ✓, occupancy estimated | 150–215–300 g per vehicle-km ÷ 2–2.5–4 aboard | mode `car`, vehicle text "hitchhiking" (see below) |
+
+**Hitchhiking** counts a share of the car, like every other mode: the bus or the ferry would also
+have run without you, and they are counted per passenger all the same. The range runs from a small
+car to a diesel pickup, with at least the driver and you aboard. Log the people aboard as
+`occ_obs` per ride. The other view, the marginal one, says the car drives anyway and a hitched ride
+only adds about 1 % fuel for the extra weight, so close to zero. That is a real difference over
+3,000 km of Patagonia (about 240 kg against a few kg), so it is a documented assumption here, not
+yet a lens. Rides in lorries count the same way, which overstates them: the freight would carry most
+of the fuel.
 
 **Cars by size and fuel** (DESNZ 2025 ✓, g CO₂e per vehicle-km, combustion + fuel supply):
 
@@ -293,6 +305,12 @@ drive that spread:
    |---|---|
    | Fred. Olsen fast craft | 139–214 kg |
    | conventional ro-pax | 125–257 kg |
+   | passenger-only catamarans, 42–47 m (FRS Express des Îles, estimated) | 25–45 kg |
+
+   The Express des Îles catamarans (St Lucia–Martinique–Dominica–Guadeloupe) are too small for EU
+   MRV, so their fuel is estimated from engine power: about 4–6 MW at 28–32 kn burns 0.9–1.3 t an
+   hour. With no freight to share it, that is about 30 kg per passenger from Castries to
+   Fort-de-France at 40 % load, slightly more than the weekly ATR 72 flight (grade D).
 
 3. **Occupancy.** The Bencomo Express averaged about 260 passengers per sailing in 2025, 30 % of its
    859 places. On the crossing taken there were about 150.
@@ -515,6 +533,23 @@ model. Trains, buses and cars emit near the ground, where nothing like contrails
   
   The hub roughly doubles the distance: TFS–ORY–FDF is 9,664 km against 4,809 km direct.
 
+Checked December 2026, for the Caribbean and South America:
+
+- **St Lucia–Martinique:** FRS Express des Îles, Castries–Fort-de-France about daily, 1h30;
+  Caribbean Airlines ATR 72-600, weekly (Fridays), 25 min.
+- **Barbados–St Lucia:** interCaribbean and Caribbean Airlines, daily, about 45 min.
+- **Martinique–Bonaire: no nonstop flights.** Air Caraïbes via Pointe-à-Pitre to Sint Maarten (daily
+  from 8 January 2027), then Winair SXM–CUR–BON (ATR 42, Thursdays).
+- **Martinique–Colombia:** Air France Pointe-à-Pitre–Panama (A320, Mondays and Fridays, 11 December
+  2026 to 5 March 2027), timed for Martinique and codeshared with Copa onwards, e.g. to Santa Marta.
+- **Bonaire–Colombia:** via Curaçao (Divi Divi, Z Air, Winair), then Avianca or Wingo CUR–BOG.
+- **Riohacha:** Avianca and LATAM to Bogotá (about 40 flights a week), Avianca to Medellín, SATENA to
+  Barranquilla.
+- **Bogotá–Santiago:** Avianca, LATAM and JetSMART nonstop, about 6h. Overland there is no through
+  bus: Bogotá–Ipiales–Quito–Guayaquil–Lima–Tacna–Arica–Santiago is about 6,600 km and 5–6 days.
+- **Santiago–Puerto Natales:** LATAM daily in season (Sky too), about 3h15.
+- **Paris–Santiago:** Air France AF406, nonstop daily, A350-900, about 14h20.
+
 ## 7. Uncertainty propagation
 
 - Each uncertain parameter has a `low / central / high` triple, sampled as a triangular distribution.
@@ -575,6 +610,7 @@ Open questions:
 - [**IVL / Lighthouse (Fridell et al. 2018)**](https://lighthouse.nu/images/pdf/mrv_webb.pdf): allocation on ro-pax.
 - [**IMO Fourth GHG Study 2020**](https://www.imo.org/en/ourwork/Environment/Pages/Fourth-IMO-Greenhouse-Gas-Study-2020.aspx): SFOC and carbon factors.
 - [**FuelEU Maritime**, Regulation (EU) 2023/1805](https://eur-lex.europa.eu/eli/reg/2023/1805/oj), Annex II.
+- [**FRS Express des Îles** fleet page](https://www.frs-express.com/en/about/): Corail, Gold, Perle and Topaze Express.
 - **Fred. Olsen Express** fleet pages: [Bencomo Express](https://www.fredolsen.es/en/during-your-trip/fleet/bencomo-express),
   [Marie Curie](https://www.fredolsen.es/en/during-your-trip/fleet/marie-curie) (880 passengers).
 
